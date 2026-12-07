@@ -1,9 +1,55 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block content %}
-
-    <div class="bg-green-500 rounded-2xl shadow-2xl shadow-white">
-        <h1 class=" text-5xl font-bold text-red-500">The homeeeeee page</h1>
-        <p class="text-lg">Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic exercitationem esse ea est repudiandae iure, eum placeat voluptates quidem quasi, cum eius fugit sunt ab autem et, optio necessitatibus? Nulla.</p>
+    <div class="grid grid-cols-3 gap-5">
+        <div class="max-w-sm rounded overflow-hidden shadow-lg">
+            <img class="w-full" src="{% static 'img/2+placeholder.png' %}" alt="Sunset in the mountains">
+            <div class="px-4 py-2">
+                <div class="font-bold text-xl mb-2">Product</div>
+            </div>
+            <hr class="text-gray-300">
+            <div class="px-6 pt-4 pb-2 flex flex-row items-center justify-between">
+                <div class="flex flex-row gap-3">
+                    <button class="border border-l-0 border-gray-500 px-1 cursor-pointer hover:bg-gray-700 hover:text-white transition-all duration-300">Add to Cart</button>
+                    <button class="border border-gray-500 pl-1 cursor-pointer hover:bg-green-700 hover:text-white transition-all duration-300">View</button>
+                </div>
+                <div>
+                    <span class="text-3xl font-semibold text-gray-500">$20</span>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-sm rounded overflow-hidden shadow-lg">
+            <img class="w-full" src="{% static 'img/2+placeholder.png' %}" alt="Sunset in the mountains">
+            <div class="px-4 py-2">
+                <div class="font-bold text-xl mb-2">Product</div>
+            </div>
+            <hr class="text-gray-300">
+            <div class="px-6 pt-4 pb-2 flex flex-row items-center justify-between">
+                <div class="flex flex-row gap-3">
+                    <button class="border border-l-0 border-gray-500 px-1 cursor-pointer hover:bg-gray-700 hover:text-white transition-all duration-300">Add to Cart</button>
+                    <button class="border border-gray-500 pl-1 cursor-pointer hover:bg-green-700 hover:text-white transition-all duration-300">View</button>
+                </div>
+                <div>
+                    <span class="text-3xl font-semibold text-gray-500">$20</span>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-sm rounded overflow-hidden shadow-lg">
+            <img class="w-full" src="{% static 'img/2+placeholder.png' %}" alt="Sunset in the mountains">
+            <div class="px-4 py-2">
+                <div class="font-bold text-xl mb-2">Product</div>
+            </div>
+            <hr class="text-gray-300">
+            <div class="px-6 pt-4 pb-2 flex flex-row items-center justify-between">
+                <div class="flex flex-row gap-3">
+                    <button class="border border-l-0 border-gray-500 px-1 cursor-pointer hover:bg-gray-700 hover:text-white transition-all duration-300">Add to Cart</button>
+                    <button class="border border-gray-500 pl-1 cursor-pointer hover:bg-green-700 hover:text-white transition-all duration-300">View</button>
+                </div>
+                <div>
+                    <span class="text-3xl font-semibold text-gray-500">$20</span>
+                </div>
+            </div>
+        </div>
     </div>
 {% endblock content %}
