@@ -1,8 +1,92 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <div>
-        <h1 class=" text-5xl font-bold">The checkout page</h1>
-        <p class="text-lg">Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic exercitationem esse ea est repudiandae iure, eum placeat voluptates quidem quasi, cum eius fugit sunt ab autem et, optio necessitatibus? Nulla.</p>
+<div>
+    <div class="flex w-full gap-10">
+        <div id="co-one" class="bg-white w-1/2 shadow-[0_4px_16px_rgba(0,0,0,0.08)] px-4 py-8 ">
+            <div class="mx-auto max-w-2xl lg:max-w-6xl">
+                <form id="co-one-form" novalidate class="flex flex-col gap-10">
+                    <section aria-labelledby="co-one-payment-title">
+                        <div class="mt-4 grid gap-x-4 gap-y-2 sm:grid-cols-2 mb-5">
+                            <div>
+                                <input type="text" placeholder="Name.."
+                                    class="block h-10 w-full rounded-lg bg-neutral-100 px-3 text-sm text-neutral-950 tabular-nums outline-1 -outline-offset-1 outline-neutral-200 placeholder:text-neutral-600 " />
+                            </div>
+                            <div>
+                                <input type="email" placeholder="Email.."
+                                    class="block h-10 w-full rounded-lg bg-neutral-100 px-3 text-sm text-neutral-950 tabular-nums outline-1 -outline-offset-1 outline-neutral-200 placeholder:text-neutral-600 " />
+                            </div>
+                        </div>
+                        <div class="border-t border-b border-gray-300 py-6">
+                            <p class="text-gray-600">Shipping Information: </p>
+                        </div>
+                        <div class="mt-4 grid gap-x-4 gap-y-2 sm:grid-cols-2 mb-5">
+                            <div>
+                                <input type="text" placeholder="Address.."
+                                    class="block h-10 w-full rounded-lg bg-neutral-100 px-3 text-sm text-neutral-950 tabular-nums outline-1 -outline-offset-1 outline-neutral-200 placeholder:text-neutral-600 " />
+                            </div>
+                            <div>
+                                <input type="text" placeholder="City.."
+                                    class="block h-10 w-full rounded-lg bg-neutral-100 px-3 text-sm text-neutral-950 tabular-nums outline-1 -outline-offset-1 outline-neutral-200 placeholder:text-neutral-600 " />
+                            </div>
+                            <div>
+                                <input type="text" placeholder="State.."
+                                    class="block h-10 w-full rounded-lg bg-neutral-100 px-3 text-sm text-neutral-950 tabular-nums outline-1 -outline-offset-1 outline-neutral-200 placeholder:text-neutral-600 " />
+                            </div>
+                            <div>
+                                <input type="text" placeholder="Zip code.."
+                                    class="block h-10 w-full rounded-lg bg-neutral-100 px-3 text-sm text-neutral-950 tabular-nums outline-1 -outline-offset-1 outline-neutral-200 placeholder:text-neutral-600 " />
+                            </div>
+                        </div>
+                        <div class="mt-5">
+                            <button type="submit"
+                                class="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-green-500 px-5 text-[15px] font-medium whitespace-nowrap text-white shadow-xs">
+                                <span class="text-lg ">Continue</span>
+                            </button>
+                        </div>
+                    </section>
+                </form>
+            </div>
+        </div>
+        <div class="bg-white shadow-[0_4px_16px_rgba(0,0,0,0.08)] px-4 py-8 w-1/2">
+            <div class="mx-auto max-w-2xl lg:max-w-6xl">
+                <form id="co-one-form" novalidate class="flex flex-col gap-10">
+                    <section aria-labelledby="co-one-payment-title">
+                        <div class="border inline-block p-2 cursor-pointer m-2">
+                            <i class="ri-arrow-left-long-line"></i>
+                            <a href="{% url 'cart' %}">Back to Cart</a>
+                        </div>
+                        <div class="border-t border-b border-gray-300 py-6 mt-3">
+                            <p class="text-gray-700 text-3xl font-semibold">Order Summary </p>
+                        </div>
+                        <table class="w-full text-left border-collapse">
+                            <tbody class="divide-y divide-gray-200 text-sm text-gray-800">
+                                <tr>
+                                    <td class="py-6 px-5 align-middle">
+                                        <div
+                                            class="w-36 aspect-[16/9] bg-gray-300 flex items-center justify-center text-xs text-gray-500 select-none">
+                                            640 x 360
+                                        </div>
+                                    </td>
+                                    <td class="py-6 px-5 align-middle">
+                                        Product 1
+                                    </td>
+                                    <td class="py-6 px-5 align-middle">
+                                        $20
+                                    </td>
+                                    <td class="py-6 px-5 align-middle">
+                                        x2
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="flex flex-col gap-2 text-gray-900 text-lg font-bold">
+                            <span>Items:</span>
+                            <span>Total: $</span>
+                        </div>
+                    </section>
+                </form>
+            </div>
+        </div>
     </div>
-{% endblock content %}
+    {% endblock content %}

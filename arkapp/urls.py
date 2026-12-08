@@ -4,5 +4,5 @@ from . import views
 urlpatterns = [
     path("", views.store, name='store'), 
     path("cart/", views.cart, name='cart'), 
-    path("chekout/", views.chekout, name='chekout'),
+    path("checkout/", views.chekout, name='checkout'),
 ]
