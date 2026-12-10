@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from cloudinary.models import CloudinaryField
 
 # Create your models here.
 class Custormer(models.Model):
@@ -14,9 +15,18 @@ class Product(models.Model):
     name = models.CharField(max_length=100, blank=True, null=True)
     price = models.FloatField()
     digital = models.BooleanField(default=False, null=False, blank=True)
+    image = CloudinaryField('image', null=True, blank=True)
 
     def __str__(self):
         return self.name
+
+    @property
+    def imageURL(self):
+        try:
+            url = self.image.url
+        except:
+            url =''
+        return url
 
 class Order(models.Model):
     custormer = models.ForeignKey(Custormer, on_delete=models.SET_NULL, null=True, blank=True)
