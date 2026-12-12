@@ -61,28 +61,30 @@
                         </div>
                         <table class="w-full text-left border-collapse">
                             <tbody class="divide-y divide-gray-200 text-sm text-gray-800">
-                                <tr>
-                                    <td class="py-6 px-5 align-middle">
-                                        <div
-                                            class="w-36 aspect-[16/9] bg-gray-300 flex items-center justify-center text-xs text-gray-500 select-none">
-                                            640 x 360
-                                        </div>
-                                    </td>
-                                    <td class="py-6 px-5 align-middle">
-                                        Product 1
-                                    </td>
-                                    <td class="py-6 px-5 align-middle">
-                                        $20
-                                    </td>
-                                    <td class="py-6 px-5 align-middle">
-                                        x2
-                                    </td>
-                                </tr>
+                                {% for item in items %}
+                                    <tr>
+                                        <td class="py-6 px-5 align-middle">
+                                            <div
+                                                class="w-36 aspect-[16/9] bg-gray-300 flex items-center justify-center text-xs text-gray-500 select-none">
+                                                <img src="{{ item.product.imageURL }}" alt="">
+                                            </div>
+                                        </td>
+                                        <td class="py-6 px-5 align-middle">
+                                            {{ item.product.name }}
+                                        </td>
+                                        <td class="py-6 px-5 align-middle">
+                                            ${{ item.product.price|floatformat:2 }}
+                                        </td>
+                                        <td class="py-6 px-5 align-middle">
+                                            x{{ item.quantity }}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
                             </tbody>
                         </table>
                         <div class="flex flex-col gap-2 text-gray-900 text-lg font-bold">
-                            <span>Items:</span>
-                            <span>Total: $</span>
+                            <span>Items: {{ order.get_cat_items }}</span>
+                            <span>Total: {{ order.get_cat_total|floatformat:2 }}</span>
                         </div>
                     </section>
                 </form>
